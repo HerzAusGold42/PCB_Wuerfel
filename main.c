@@ -94,12 +94,12 @@ uint8_t debounce(){
 void animation_1(){
     uint8_t time = UINT8_MAX;
     
-    for(uint8_t i = 0; i < 50; i++){
+    for(uint8_t i = 0; i < 25; i++){
         render_dice(i % 6 + 1);
         for(uint8_t j = 0; j < time; j++){
             _delay_ms(1);
         }
-        time -= 30;
+        time -= 10;
     }
 }
 
