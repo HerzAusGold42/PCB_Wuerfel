@@ -1,0 +1,82 @@
+# ==========================================
+# macOS
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# ==========================================
+# KiCad (v6 / v7 / v8 / v9+)
+# ==========================================
+# Automatische Backups & Autosaves
+*-backups/
+_autosave-*
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.000
+
+# Lock-Dateien & lokale GUI-/Ansichtseinstellungen
+*.lck
+~*.lck
+*.kicad_prl
+fp-info-cache
+
+# Temporäre Prüf- & Autorouter-Dateien
+*.dsn
+*.ses
+*.erc.rpt
+*.drc.rpt
+
+# Optional: Auskommentieren, falls Fertigungsdaten NICHT versioniert werden sollen
+# gerber/
+# production/
+# *.gbr
+# *.drl
+
+# ==========================================
+# Embedded C/C++ (ATmega / ATtiny / 16-Bit MCU)
+# ==========================================
+# Build-Verzeichnisse
+build/
+cmake-build-*/
+Debug/
+Release/
+dist/
+.pio/
+
+# Objekt-, Abhängigkeits- und Archivdateien
+*.o
+*.obj
+*.d
+*.dep
+*.a
+
+# Kompilierte Firmware-, EEPROM-, Map- und Listing-Dateien
+*.elf
+*.hex
+*.eep
+*.bin
+*.srec
+*.s19
+*.lss
+*.lst
+*.map
+*.sym
+*.cof
+
+# ==========================================
+# Editoren, IDEs & Sprachserver
+# ==========================================
+.idea/
+.vscode/
+.cache/
+compile_commands.json
+nbproject/private/
+*.swp
+*.swo
+*~

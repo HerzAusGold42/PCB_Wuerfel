@@ -1,0 +1,6 @@
+-D
+__AVR_ATtiny1616__
+-D
+F_CPU=3200000UL
+-I
+/usr/lib/avr/include
