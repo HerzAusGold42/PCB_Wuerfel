@@ -50,6 +50,9 @@ void clear(){
 
 void render_dice(uint8_t number){
     switch(number){
+        case 0:
+            mapping(0b00000000);
+            break;
         case 1:
             mapping(0b00010000);
             break;
@@ -114,7 +117,7 @@ int main(){
     PORTA.DIRSET = 0b11111110;
     PORTC.DIRSET = 0xFF;
     
-    uint8_t result = 0; 
+    uint8_t result = 1;
     clear();
     
     SLPCTRL.CTRLA = SLEEP_MODE_PWR_DOWN;
