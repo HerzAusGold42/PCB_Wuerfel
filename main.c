@@ -3,6 +3,22 @@
 #include <avr/sleep.h>
 #include <avr/interrupt.h>
 
+//TODO: 1.1 Unsigned Underflow beheben CHECK
+//TODO: 1.2 Erster Wurf = 0 bzw. 2 beheben CHECK
+//TODO: Flashen und testen
+//TODO: 1.3
+//TODO: 1.4
+//TODO: 1.5
+//TODO: 1.6
+//TODO: 2.1
+//TODO: 2.2
+//TODO: 2.3
+//TODO: 3.1
+//TODO: 3.2
+//TODO: 3.3
+//TODO: 3.4
+//TODO: 4.  Auf avr-gcc@14 wechseln
+
 //OUTCLR = Ein Bit wird gecleart (und + invertiert -> var &= ~val)
 //OUTSET = Ein Bit wird gesettet (oder)
 //OUTTGL = Ein Bit wird invertiert (exclusive oder)
@@ -44,9 +60,6 @@ void clear(){
     PORTC.OUT = 0xFF;
     PORTA.OUT = 0xFF;
 }
-
-
-
 
 void render_dice(uint8_t number){
     switch(number){
@@ -122,7 +135,8 @@ int main(){
     
     SLPCTRL.CTRLA = SLEEP_MODE_PWR_DOWN;
     SLPCTRL.CTRLA |= SLPCTRL_SEN_bm;
-    sleep_mode();
+    sleep_cpu();
+    SLPCTRL.CTRLA &= ~SLPCTRL_SEN_bm;
     
     while(1){
         if((PORTB.IN & BUTTON_BM)){
@@ -138,7 +152,6 @@ int main(){
         }
         counter++;
     }
-    
 }
 
 ISR(PORTB_PORT_vect){

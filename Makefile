@@ -10,9 +10,13 @@ TOOL    = serialupdi -P /dev/ttyUSB0
 BUILDDIR = Builds
 
 DEFINES = -DF_CPU=3350000UL
+
+DFP     ?= ~/avr-packs/ATtiny_DFP
  
-CFLAGS  =-mmcu=$(MCU) -O2 -Wall -Wpedantic $(DEFINES) -std=c99 -ffunction-sections -fdata-sections
-LDFLAGS =-mmcu=$(MCU) -Wl,--gc-sections
+CFLAGS  = -mmcu=$(MCU) -O2 -Wall -Wpedantic $(DEFINES) -std=c99 -ffunction-sections -fdata-sections \
+		  -B "$(DFP)/gcc/dev/$(MCU)" -I "$(DFP)/include"
+LDFLAGS = -mmcu=$(MCU) -Wl,--gc-sections \
+		  -B "$(DFP)/gcc/dev/$(MCU)"
 
 LDFILES = $(foreach FILE,$(FILES),$(BUILDDIR)/$(FILE).o)
 
